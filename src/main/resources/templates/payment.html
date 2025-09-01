@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Payment - Prabhu's Food Court</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.payment-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+.payment-container h2 {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 25px;
+    font-size: 26px;
+    border-bottom: 3px solid #81c784;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.option {
+    border: 2px solid #ddd;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.option:hover {
+    border-color: #2e7d32;
+    background: #f1f8e9;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.pay-btn {
+    background: #d32f2f;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    background: #b71c1c;
+    transform: scale(1.05);
+}
+
+.back-btn {
+    background: #1976d2;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+
+
+<div class="payment-container">
+    <h2>Choose Payment Method</h2>
+    <h3 style="text-align:center; color:#333;">
+    Total Amount: ₹<span th:text="${totalAmount}"></span>
+</h3>
+
+<form method="post" th:action="@{/processPayment}">
+    <!-- Hidden field to send amount -->
+    <input type="hidden" name="amount" th:value="${totalAmount}" />
+
+    <label class="option">
+        <span>💳 Credit / Debit Card</span>
+        <input type="radio" name="paymentMethod" value="card" required>
+    </label>
+
+    <label class="option">
+        <span>📱 UPI (Google Pay / PhonePe / Paytm)</span>
+        <input type="radio" name="paymentMethod" value="upi">
+    </label>
+
+    <label class="option">
+        <span>🏦 Net Banking</span>
+        <input type="radio" name="paymentMethod" value="netbanking">
+    </label>
+
+    <label class="option">
+        <span>💵 Cash on Delivery</span>
+        <input type="radio" name="paymentMethod" value="cod">
+    </label>
+
+    <button type="submit" class="pay-btn">Confirm & Pay</button>
+</form>
+
+</div>
+
+</body>
+</html>

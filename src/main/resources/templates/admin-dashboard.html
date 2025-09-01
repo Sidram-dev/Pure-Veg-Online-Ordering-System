@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Prabhu's Food Court</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #2e7d32;
+      padding: 1rem 2rem;
+      color: white;
+    }
+    .navbar h1 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .nav-actions a {
+      padding: 0.5rem 1rem;
+      background: white;
+      color: #2e7d32;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-actions a:hover {
+      background: #1b5e20;
+      color: white;
+    }
+
+    /* Dashboard Container */
+    .dashboard {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .action-card {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: #333;
+    }
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+    .action-card h3 {
+      margin: 0.5rem 0;
+      color: #2e7d32;
+    }
+    .action-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>🍴 Prabhu's Food Court - Admin</h1>
+    <div class="nav-actions">
+      <a href="/">🏠 Home</a>
+      <a href="/logout">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <h2>Welcome Admin 👨‍🍳</h2>
+    <p>You are now logged in to the Admin Dashboard.</p>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+     <a href="/add-meal" class="action-card">
+  <h3>➕ Add Meal</h3>
+  <p>Create and add new meals to your menu</p>
+</a>
+
+      <a href="/manage-meals" class="action-card">
+  <h3>📋 Manage Meals</h3>
+  <p>Update, view, or delete existing meals</p>
+</a>
+    </div>
+  </div>
+
+</body>
+</html>

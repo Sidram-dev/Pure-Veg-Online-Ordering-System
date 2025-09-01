@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; height: 100vh; justify-content: center; align-items: center; background: #f3f3f3; }
+    .otp-box { background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center; }
+    .otp-box input { padding: 0.8rem; width: 80%; margin: 1rem 0; border: 1px solid #ccc; border-radius: 5px; }
+    .otp-box button { padding: 0.8rem 1.2rem; border: none; border-radius: 5px; background: #2575fc; color: white; cursor: pointer; margin: 5px; }
+    .otp-box button:hover { background: #6a11cb; }
+  </style>
+</head>
+<body>
+  <div class="otp-box">
+  <h2>Enter OTP</h2>
+  
+  <!-- Show error if exists -->
+  <p style="color: red;">
+    ${session.error}
+  </p>
+  
+  <form action="/verify-otp" method="post">
+    <input type="number" name="otp" placeholder="Enter 6-digit OTP" required>
+    <br>
+    <button type="submit">Verify OTP</button>
+  </form>
+  
+  <form action="/resend-otp" method="post">
+    <button type="submit">Resend OTP</button>
+  </form>
+</div>
+</body>
+</html>

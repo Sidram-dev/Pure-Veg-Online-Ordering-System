@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Prabhu's Food Court</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2, #fff8f4);
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #ff7043, #e64a19);
+      padding: 1rem 2rem;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .navbar h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .nav-actions a {
+      padding: 0.6rem 1.2rem;
+      background: white;
+      color: #ff7043;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-actions a:hover {
+      background: #ffe0b2;
+      color: #d84315;
+    }
+
+    /* Register Container */
+    .register-container {
+      max-width: 600px;
+      width: 90%;
+      margin: 3rem auto;
+      background: white;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+      animation: fadeIn 0.8s ease;
+      text-align: center;
+    }
+    h2 {
+      color: #ff7043;
+      margin-bottom: 1.8rem;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.4rem;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e64a19;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      font-size: 1rem;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus {
+      border-color: #ff7043;
+      box-shadow: 0 0 10px rgba(255,112,67,0.25);
+      outline: none;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 1.1rem;
+      background: linear-gradient(135deg, #ff7043, #e64a19);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 0.5rem;
+    }
+    .btn:hover {
+      background: #d84315;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* Extra Links */
+    .extra-links {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    .extra-links a {
+      color: #ff7043;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .extra-links a:hover {
+      color: #d84315;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #ff7043, #e64a19);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: auto;
+    }
+    .footer h3 {
+      margin: 0 0 0.8rem 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .footer p {
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+    .footer .links {
+      margin: 1rem 0;
+    }
+    .footer .links a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .footer .links a:hover {
+      color: #ffe0b2;
+    }
+    .footer small {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>Prabhu's Family Canteen 🍴</h1>
+    <div class="nav-actions">
+      <a href="/">Home</a>
+    </div>
+  </div>
+
+  <!-- Register Form -->
+  <div class="register-container">
+    <h2>🍲 Create Your Account</h2>
+    <form action="/customer/register" method="post">
+      <div class="form-group">
+        <label for="name">👤 Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">📧 Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="number">📱 Phone Number</label>
+        <input type="tel" id="number" name="number" placeholder="Enter your phone number" required>
+      </div>
+      <div class="form-group">
+        <label for="password">🔒 Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn">Register Now 🍴</button>
+    </form>
+
+    <div class="extra-links">
+      <a href="/login">Already have an account? Login</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <h3>🍴 Prabhu's Family Canteen</h3>
+    <p>Delicious meals, made with love & served with care.</p>
+    <div class="links">
+      <a href="/">Home</a> |
+      <a href="/menu">Menu</a>
+    </div>
+    <p>📍 123 Food Street, Bengaluru | ☎ +91 98765 43210</p>
+    <small>© 2025 Prabhu's Food Court. All rights reserved.</small>
+  </footer>
+
+</body>
+</html>

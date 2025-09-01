@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9); 
+    margin: 0; 
+}
+
+/* Navbar */
+.navbar {
+    background: #1b5e20;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.navbar .logo a {
+    color: #fff;
+    font-size: 28px; /* Increased font size */
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.navbar .logo a:hover {
+    color: #ffeb3b;
+    text-shadow: 0 0 8px rgba(255,255,255,0.7);
+}
+
+.container { 
+    max-width: 950px; 
+    margin: 40px auto; 
+    background: white; 
+    padding: 25px; 
+    border-radius: 16px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+    animation: fadeIn 0.7s ease-in-out;
+}
+h2 { 
+    color: #1b5e20; 
+    margin-bottom: 20px; 
+    border-bottom: 3px solid #81c784;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+th, td { 
+    padding: 14px; 
+    border-bottom: 1px solid #ddd; 
+    text-align: center; 
+    font-size: 15px;
+}
+th { 
+    background: #1b5e20; 
+    color: white; 
+    font-size: 16px; 
+    letter-spacing: 0.5px;
+}
+.total { 
+    text-align: right; 
+    font-size: 1.4rem; 
+    margin-top: 20px; 
+    font-weight: bold; 
+    color: #2e7d32;
+}
+.btn { 
+    padding: 8px 14px; 
+    border: none; 
+    border-radius: 6px; 
+    background: #2e7d32; 
+    color: white; 
+    cursor: pointer; 
+    font-size: 15px; 
+    transition: 0.3s;
+}
+.btn:hover { transform: scale(1.05); }
+.qty-btn { background: #388e3c; margin: 0 4px; }
+.pay-btn { background: #d32f2f; margin-top: 20px; display: block; width: 100%; font-size: 18px; }
+.back-btn { background: #1976d2; margin-top: 10px; display: block; width: 100%; font-size: 18px; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">
+        <a th:href="@{/foodHome}">Prabhu's Food Court</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Your Cart</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Meal</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cartItems}" 
+                th:data-price="${item.mealPrice}" 
+                th:data-meal-id="${item.mealId}">
+                <td th:text="${item.mealName}">Meal Name</td>
+                <td>₹ <span th:text="${item.mealPrice}">100</span></td>
+                <td>
+                    <button type="button" class="btn qty-btn" onclick="changeQty(this, -1)">−</button>
+                    <span class="quantity" th:text="${item.quantity}">1</span>
+                    <button type="button" class="btn qty-btn" onclick="changeQty(this, 1)">+</button>
+                </td>
+                <td>₹ <span class="subtotal" th:text="${item.mealPrice * item.quantity}">100</span></td>
+                <td>
+                    <!-- Each remove button has its own form -->
+                    <form method="post" th:action="@{/cart/remove}">
+                        <input type="hidden" name="mealId" th:value="${item.mealId}" />
+                        <button type="submit" class="btn" style="background:#e53935;">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        Total: ₹ <span id="total" th:text="${#numbers.formatDecimal(total, 0, 'COMMA', 2, 'POINT')}"></span>
+    </div>
+
+    <!-- Buttons -->
+ <a th:href="@{/cart/payment}" class="btn pay-btn">Proceed to Pay</a>
+
+    <a th:href="@{/customer/home}" class="btn back-btn">⬅ Back to Order Meals</a>
+</div>
+
+<script>
+function changeQty(button, delta) {
+    const row = button.closest("tr");
+    const qtySpan = row.querySelector(".quantity");
+    let qty = parseInt(qtySpan.textContent);
+    qty = Math.max(1, qty + delta); 
+    qtySpan.textContent = qty;
+
+    // Update subtotal
+    const price = parseFloat(row.getAttribute("data-price"));
+    const subtotal = row.querySelector(".subtotal");
+    subtotal.textContent = (price * qty).toFixed(2);
+
+    // Update total
+    updateTotal();
+
+    // ✅ Send update to backend (AJAX)
+    const mealId = row.getAttribute("data-meal-id");
+    fetch("/cart/updateQty", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "mealId=" + mealId + "&quantity=" + qty
+    });
+}
+
+function updateTotal() {
+    let total = 0;
+    document.querySelectorAll(".subtotal").forEach(sub => {
+        total += parseFloat(sub.textContent);
+    });
+    document.getElementById("total").textContent = total.toFixed(2);
+}
+</script>
+</body>
+</html>

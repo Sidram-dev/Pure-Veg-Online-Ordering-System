@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prabhu's Food Court</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #fffaf4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #ff7043;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+}
+
+.navbar h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.nav-buttons a {
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  background: #fff;
+  color: #ff7043;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+.nav-buttons a:hover {
+  background: #e64a19;
+  color: #fff;
+}
+
+.nav-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-sort select,
+.nav-sort input {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  width: 150px;
+  max-width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  color: #d84315;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.hero .cta {
+  padding: 0.8rem 1.6rem;
+  background: #ff7043;
+  color: #fff;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero .cta:hover {
+  background: #e64a19;
+}
+
+/* Meals Cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.meal-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+.meal-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.meal-card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.meal-card-content h3 {
+  font-size: 1.1rem;
+  color: #ff7043;
+}
+
+.meal-card-content p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.5rem 0;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.rating {
+  color: #ffa000;
+  margin: 0.5rem 0;
+}
+
+.meal-card-content .btn {
+  padding: 0.6rem;
+  background: linear-gradient(135deg, #ff7043, #e64a19);
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* Pagination */
+.pagination {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.pagination button {
+  padding: 0.5rem 0.9rem;
+  margin: 0 3px;
+  border: none;
+  border-radius: 6px;
+  background: #ff7043;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagination button.active {
+  background: #2e7d32;
+}
+
+/* Contact Section */
+.contact-section {
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: 2rem;
+  border-radius: 16px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.contact-section h2 {
+  font-size: 1.6rem;
+  color: #d84315;
+  margin-bottom: 1rem;
+}
+
+.contact-section p {
+  font-size: 1rem;
+  color: #444;
+}
+
+.contact-section a {
+  color: #ff7043;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.map-container {
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Footer */
+.footer {
+  background: #ff7043;
+  color: #fff;
+  padding: 2rem 1rem 1rem;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  gap: 2rem;
+  text-align: center;
+}
+
+.footer-about, .footer-links, .footer-social {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-social a img {
+  width: 26px;
+  margin: 0 8px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 1rem;
+  font-size: 0.85rem;
+}
+
+/* 📱 Responsive Tweaks */
+@media (max-width: 992px) {
+  .hero h2 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; }
+}
+
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; align-items: flex-start; }
+  .nav-buttons { justify-content: flex-start; width: 100%; }
+  .cards-container { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+
+@media (max-width: 576px) {
+  .navbar h1 { font-size: 1.2rem; }
+  .hero h2 { font-size: 1.5rem; }
+  .hero p { font-size: 0.9rem; }
+  .meal-card img { height: 160px; }
+  .meal-card-content h3 { font-size: 1rem; }
+  .footer-container { flex-direction: column; text-align: center; }
+}
+   
+    
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h1>Prabhu's Family Canteen 🍴</h1>
+  <div class="nav-buttons">
+    <a th:href="@{/register}">Register</a>
+    <a th:href="@{/login}">Login</a>
+    <div class="nav-sort">
+      <input type="text" id="searchInput" placeholder="Search meals..." />
+      <select id="sortSelect">
+        <option value="default">Sort</option>
+        <option value="low-high">Price: Low → High</option>
+        <option value="high-low">Price: High → Low</option>
+        <option value="az">Name: A → Z</option>
+        <option value="za">Name: Z → A</option>
+      </select>
+      <a href="#contact">Contact</a>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+  <h2>Delicious Veg Meals, Anytime 🌱</h2>
+  <p>Freshly prepared, wholesome, and full of flavor – just the way you love it!</p>
+  <a href="#mealContainer" class="cta">Explore Menu</a>
+</div>
+
+<!-- Meals Cards -->
+<div class="cards-container" id="mealContainer">
+  <div class="meal-card" th:each="meal : ${meals}" th:attr="data-price=${meal.mealPrice},data-name=${meal.mealName}">
+    <img th:src="@{'/meal-image/' + ${meal.id}}" alt="Meal Image" onerror="this.src='https://via.placeholder.com/250?text=No+Image'"/>
+    <div class="meal-card-content">
+      <h3 th:text="${meal.mealName}">Meal Name</h3>
+      <p th:text="${meal.description}">Meal Description</p>
+      <div class="price">₹ <span th:text="${meal.mealPrice}">100</span></div>
+      <div class="rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+      <a th:href="@{/customer/login}" class="btn"> Login to Order</a>
+    </div>
+  </div>
+</div>
+
+<div class="pagination" id="pagination"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const mealsPerPage = 9; // Show more per page to avoid leftover cards
+  let currentPage = 1;
+  let mealCards = Array.from(document.querySelectorAll('.meal-card'));
+  let filteredCards = [...mealCards];
+
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+
+  function renderMeals() {
+    const container = document.getElementById('mealContainer');
+    container.innerHTML = '';
+    const start = (currentPage - 1) * mealsPerPage;
+    const end = start + mealsPerPage;
+    filteredCards.slice(start, end).forEach(card => container.appendChild(card));
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const pages = Math.ceil(filteredCards.length / mealsPerPage);
+    const pagination = document.getElementById('pagination');
+    pagination.innerHTML = '';
+    for (let i = 1; i <= pages; i++) {
+      const btn = document.createElement('button');
+      btn.innerText = i;
+      if (i === currentPage) btn.classList.add('active');
+      btn.addEventListener('click', () => { currentPage = i; renderMeals(); });
+      pagination.appendChild(btn);
+    }
+  }
+
+  function updateMeals() {
+    const searchTerm = searchInput.value.toLowerCase();
+    filteredCards = mealCards.filter(card => card.dataset.name.toLowerCase().includes(searchTerm));
+
+    const sortValue = sortSelect.value;
+    if (sortValue === 'low-high') filteredCards.sort((a,b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+    else if (sortValue === 'high-low') filteredCards.sort((a,b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+    else if (sortValue === 'az') filteredCards.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+    else if (sortValue === 'za') filteredCards.sort((a,b) => b.dataset.name.localeCompare(a.dataset.name));
+
+    currentPage = 1;
+    renderMeals();
+  }
+
+  searchInput.addEventListener('input', updateMeals);
+  sortSelect.addEventListener('change', updateMeals);
+
+  renderMeals();
+});
+</script>
+<!-- Contact Section -->
+<div id="contact" class="contact-section">
+  <h2>📞 Contact Us</h2>
+  <p>Email: <a href="mailto:prabhusfoodcourt@gmail.com">arun@gmail.com</a></p>
+  <p>Phone: +91 81471 90188</p>
+  <p>Address: BLDE Hospital opposite Ashram road Vijayapur 506101</p>
+
+  <!-- Google Map Embed -->
+  <div class="map-container">
+    <iframe
+           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.107123456789!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167c1234567%3A0xabcd123ef456789!2sPrabhu%27s%20Food%20Court!5e0!3m2!1sen!2sin!4v1693312363432!5m2!1sen!2sin"
+
+      width="100%"
+      height="300"
+      style="border:0; border-radius:12px; margin-top:15px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+	
+	
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>Prabhu's Family Canteen 🍴</h3>
+      <p>Serving fresh and delicious vegetarian meals with love ❤️.<br>
+      Taste the best, made just for you!</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#mealContainer">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a th:href="@{/register}">Register</a></li>
+        <li><a th:href="@{/login}">Login</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram" /></a>
+     
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Prabhu's Family Canteen. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
